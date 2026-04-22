@@ -1,0 +1,27 @@
+-- ① 注文テーブル (Orders)
+CREATE TABLE orders (
+    order_id VARCHAR(20) PRIMARY KEY,       -- 注文コード (主キー)
+    order_date DATETIME NOT NULL,           -- 注文日時
+    status VARCHAR(20) NOT NULL             -- 状態 (NEW, PAIDなど)
+);
+
+-- ② 商品テーブル (Products)
+CREATE TABLE products (
+    product_id VARCHAR(20) PRIMARY KEY,    -- 商品コード (主キー)
+    product_name VARCHAR(255) NOT NULL,    -- 商品名
+    price DECIMAL(15, 2) NOT NULL          -- 価格 (正確な計算のためにDECIMALを使用)
+);
+
+-- ③ 注文明細テーブル (Order_items) : 中間テーブル
+CREATE TABLE order_items (
+    order_id VARCHAR(20),                   -- 注文コード (外部キー)
+    product_id VARCHAR(20),                 -- 商品コード (外部キー)
+    quantity INT NOT NULL,                  -- 数量
+    
+    -- 複合主キー (Primary Key kép): 注文と商品の組み合わせで一意にする 
+    PRIMARY KEY (order_id, product_id),
+    
+    -- 外部キー制約 (Foreign Key): 親テーブルとの紐付け
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);

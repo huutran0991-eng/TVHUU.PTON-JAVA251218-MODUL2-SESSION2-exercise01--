@@ -1,0 +1,25 @@
+/* RELATIONSHIP DIAGRAM:
+  [ classes ] (1)           (N) [ students ]
+  -----------               ------------
+  class_id   <-----------   class_id (FK)
+  class_name                student_id (PK)
+  school_year               full_name
+                            ...
+*/
+
+CREATE TABLE student3(
+studentID INT PRIMARY KEY,
+full_name VARCHAR(255) NOT NULL,
+gender VARCHAR(255) NOT NULL ,
+dob TIME NOT NULL,
+class_ID VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE classes(
+class_ID INT PRIMARY KEY,
+classes_name VARCHAR(255) NOT NULL,
+scholl_year VARCHAR(255) NOT NULL,
+
+-- 外部キー制約：studentsのclass_idをclassesテーブルのclass_idに紐付ける
+FOREIGN KEY (class_id) REFERENCES classes (class_id) 
+);

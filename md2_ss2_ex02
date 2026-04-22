@@ -1,0 +1,7 @@
+-- productsテーブルの作成
+CREATE TABLE products (
+    product_id VARCHAR(10) PRIMARY KEY, -- 商品コード（主キー）
+    product_name VARCHAR(255) NOT NULL, -- 商品名
+    price DECIMAL(10, 2) NOT NULL,      -- 販売価格（10桁、小数点2位まで）
+    stock_quantity INT DEFAULT 0        -- 在庫数（デフォルトは0）
+);

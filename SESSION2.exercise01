@@ -1,0 +1,11 @@
+CREATE SCHEMA MYSQL_exercise;
+
+USE MYSQL_exercise;
+
+CREATE TABLE Student(
+`StudentID` INT,
+`name` VARCHAR (50),
+`dob` DATE ,
+`gender` VARCHAR(50)
+
+)
